@@ -1,0 +1,140 @@
+:root {
+    --hsl-hue: 200;
+    --text-color: hsl(var(--hsl-hue), 10%, 90%);
+    --background-color: hsl(var(--hsl-hue), 20%, 10%);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+body {
+    background: var(--background-color);
+    color: var(--text-color);
+    padding: 2rem;
+}
+
+.new-item-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.form-row label {
+    font-size: 1.25rem;
+}
+
+.form-row input {
+    outline: none;
+    border: 1px solid hsl(var(--hsl-hue), 20%, 40%);
+    background: hsl(var(--hsl-hue), 20%, 20%);
+    border-radius: 0.25rem;
+    padding: 0.25rem 0.5rem;
+    color: var(--text-color);
+}
+
+.form-row input:focus {
+    border-color: hsl(var(--hsl-hue), 20%, 80%);
+}
+
+.btn {
+    background: hsl(var(--hsl-hue), 50%, 50%);
+    border: 1px solid hsl(var(--hsl-hue), 50%, 50%);
+    color: var(--text-color);
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    outline: none;
+}
+
+.btn:hover,
+.btn:focus-visible {
+    background: hsl(var(--hsl-hue), 50%, 60%);
+}
+
+.btn.btn-danger {
+    background: hsl(0, 70%, 50%);
+    border-color: hsl(0, 70%, 50%);
+}
+
+.btn.btn-danger:hover,
+.btn.btn-danger:focus-visible {
+    background: hsl(0, 70%, 60%);
+}
+
+.header {
+    font-size: 1.5rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.list li {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.list li label {
+    display: flex;
+    gap: 0.25rem;
+    cursor: pointer;
+    align-items: center;
+}
+
+.list li:has(input:checked) label {
+    color: hsl(var(--hsl-hue), 10%, 40%);
+    text-decoration: line-through;
+}
+
+.list li input {
+    outline: none;
+    width: 0;
+    height: 0;
+    appearance: none;
+    pointer-events: none;
+    position: absolute;
+}
+
+.list li label::before {
+    content: "";
+    display: block;
+    width: 0.9rem;
+    height: 0.9rem;
+    background: hsl(var(--hsl-hue), 20%, 20%);
+    border: 1px solid hsl(var(--hsl-hue), 20%, 40%);
+    border-radius: 0.25rem;
+}
+
+.list li label:hover::before {
+    background: hsl(var(--hsl-hue), 20%, 30%);
+}
+
+.list li input:checked+label::before {
+    content: "✔";
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: hsl(var(--hsl-hue), 20%, 10%);
+    background: var(--text-color);
+    border-color: var(--text-color);
+    font-size: 0.75rem;
+}
+
+.list li input:focus-visible+label::before {
+    outline: 2px solid hsl(var(--hsl-hue), 20%, 80%);
+}
